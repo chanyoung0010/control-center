@@ -60,7 +60,7 @@ main{padding:28px max(16px,2.5vw) 220px}
 .wide::before{content:"";position:absolute;inset:0;background:inherit;z-index:-1}
 @media(min-width:1441px){.wide::before{inset:0 calc((1440px - 100vw)/2)}.shell.open .wide::before{right:0}}
 .txt70{max-width:66ch}
-#offbar{background:var(--fire);color:var(--fireink);border-radius:14px;padding:12px 16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}#offbar[hidden]{display:none}body:has(#v-money:not([hidden])) #offbar{margin-bottom:52px}#offbar>div{display:flex;flex-wrap:wrap;gap:8px}
+#offbar{background:var(--fire);color:var(--fireink);border-radius:14px;padding:12px 16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}#offbar[hidden],#bkbar[hidden]{display:none}#bkbar{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}body:has(#v-money:not([hidden])) :is(#offbar,#bkbar){margin-bottom:52px}#offbar>div{display:flex;flex-wrap:wrap;gap:8px}
 .lk{border:0;background:none;padding:7px 0;margin:-7px 0;min-height:0;color:inherit;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 </style>
 <header class="top">
@@ -78,6 +78,7 @@ main{padding:28px max(16px,2.5vw) 220px}
 <div class="shell" id="shell">
 <main>
 <div id="offbar" hidden><p class="num" id="offt"></p><div><button id="offin">최신 백업 넣기</button><button class="pri" id="offout" hidden></button></div></div>
+<div id="bkbar" hidden><p id="bkt"></p><button class="pri" id="bkgo">자동 백업 켜기</button></div>
 <input type="file" id="bkfile" accept=".json,application/json" hidden>
 <p id="state" class="mute" role="status">기록을 불러오는 중이에요…</p>
 
@@ -424,6 +425,7 @@ dialog label>span[id]{font-size:14px;color:var(--mute)}dialog .cbx>span[id]{font
 .qa{background:light-dark(#e6f4ed,#10261d);border-radius:14px;padding:16px 18px;margin:12px 0}.qa h3{font-size:15px;font-weight:600;color:light-dark(#0b5a3e,#8fd9b8)}.qa p{white-space:pre-wrap;max-width:66ch;margin-top:6px;font-size:17px;line-height:1.6}.qa .td{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:12px;font-weight:600}#exa details{margin:0 0 10px}#exa summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute);font-size:15px}
 #exw>.mute{margin-top:8px}
 #anbox>.mute{margin-top:10px}#anr .cb{margin:14px 0}#anr .nbx span{flex:1 1 100%}#gnsum{font-size:17px;font-weight:600}#gnbox .fx strong{font-size:17px;white-space:nowrap}#gnbox .fx li{min-height:56px}
+#tz-say{font-size:26px;font-weight:700;line-height:1.3;letter-spacing:-.01em}.txbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:14px 0 6px}.txbar i{display:block;height:100%;width:0;background:light-dark(#0b6242,#5cc79a)}.txs{margin:14px 0 4px;max-width:560px}.txs li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:17px}.txs li:last-child{font-weight:700}.txs strong{white-space:nowrap}#tz-n:empty,#tz-all:empty,#tz-o:empty{display:none}#tz-n{margin:6px 0;max-width:66ch}.txb{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.txw{background:var(--soft);border-radius:14px;padding:14px 16px;max-width:560px}.txw label{display:block;font-weight:600;margin-bottom:8px}.txw input{width:100%}.txw p{margin-top:10px;line-height:1.6}#tz-all{margin:16px 0;max-width:66ch}#tzbox summary{min-height:44px;display:flex;align-items:center}
 #skvd{width:min(580px,calc(100vw - 24px))}.skc svg{display:block;width:100%;height:150px;overflow:visible}.skc path{fill:none;stroke:var(--on);stroke-width:2;vector-effect:non-scaling-stroke}.skc line{stroke:var(--edge);stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}.skc .ax{display:flex;justify-content:space-between;margin-top:6px}
 .skd li{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;padding:8px 0}.skd li span:first-child{color:var(--mute)}.skd li>:last-child{font-weight:600;text-align:right}
 #skv-b h3{margin:14px 0 2px}#skv-b li{position:relative;padding:3px 0 3px 16px}#skv-b li::before{content:"";position:absolute;left:2px;top:.85em;width:6px;height:6px;border-radius:3px;background:var(--on)}
@@ -474,6 +476,24 @@ dialog label>span[id]{font-size:14px;color:var(--mute)}dialog .cbx>span[id]{font
     <p class="num" id="gnsum"></p>
     <ul class="fx num" id="gnl"></ul>
     <details id="gnold" hidden><summary id="gnoh"></summary><ul class="fx num" id="gnol"></ul></details>
+  </section>
+  <section style="margin-top:44px" id="tzbox" hidden>
+    <div class="hd"><h2>해외주식 세금</h2><select id="tz-y" aria-label="어느 해" style="margin-left:auto;width:auto"></select></div>
+    <p class="num" id="tz-say"></p>
+    <div class="txbar" id="tz-bar" aria-hidden="true"><i></i></div>
+    <p class="mute num" id="tz-left"></p>
+    <ul class="txs num" id="tz-st"></ul>
+    <p class="num" id="tz-n"></p>
+    <div class="txb"><button data-txo="before" id="tz-bb">판에 적기 전에 번 돈 적기</button><button data-txo="todo" id="tz-td" hidden>5월 신고를 할 일로 넣기</button></div>
+    <form id="tz-if" class="txw"><label for="tz-i">이만큼 벌면 세금은 얼마일까?</label><input id="tz-i" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="500만"><p class="num" id="tz-o" role="status"></p></form>
+    <p class="num" id="tz-all"></p>
+    <details><summary>계산할 때 알아 둘 것</summary><ul class="nbx">
+      <li><span>한 해 동안 판 해외주식의 이익과 손해를 모두 합쳐요. 아직 안 판 주식은 세금이 없어요.</span></li>
+      <li><span>돈이 결제된 날이 속한 해의 세금이에요. 12월 마지막 며칠에 팔면 다음 해로 넘어갈 수 있어서, 연말에는 증권사 공지를 봐야 해요.</span></li>
+      <li><span>세금은 원화로 계산해요. 산 날과 판 날의 환율이 다르면 달러 이익과 원화 이익이 달라요. 산 환율을 모르면 판 날 환율로 어림해요.</span></li>
+      <li><span>수수료는 빼지 않아서 실제보다 조금 많게 나올 수 있어요. 신고할 때는 증권사가 주는 양도소득세 자료의 금액을 써요.</span></li>
+      <li><span>배당은 여기에 안 들어가요. 미국 주식 배당은 보통 미국에서 15%를 떼고 들어와요.</span></li>
+      <li><span>250만원을 빼기 전 이익이 한 해 100만원을 넘으면, 부모님이 연말정산에서 나를 부양가족으로 올려 공제받지 못할 수 있어요.</span></li></ul></details>
   </section>
   <div class="mgrid">
     <div>
@@ -698,6 +718,7 @@ dialog p a{color:inherit;font-weight:700}dialog h2+p{margin-top:-4px}dialog h3{f
   <p class="mute">기호를 적으면 시세를 자동으로 가져와요. 한국 주식은 005930처럼 숫자 여섯 자리를 적어요.</p>
   <div class="pair"><label>가진 주식 수<input id="sk-q" inputmode="decimal" maxlength="14" autocomplete="off" placeholder="10"></label><label>돈 단위<select id="sk-u"><option value="USD">달러</option><option value="KRW">원</option></select></label></div>
   <label><span id="sk-al"></span><input id="sk-a" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="210.50"></label>
+  <label id="sk-fw"><span id="sk-fl">살 때 환율, 1달러에 몇 원이었나 (몰라도 돼요)</span><input id="sk-f" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="1,390"></label>
   <label id="sk-vw"><span id="sk-vl"></span><input id="sk-v" inputmode="decimal" maxlength="20" autocomplete="off"></label>
   <p class="mute" id="sk-e" role="status"></p>
   <div class="end"><button type="button" class="bare" id="sk-del" style="margin-right:auto">지우기</button><button type="button" data-x>취소</button><button class="pri" id="sk-ok">저장</button></div></form></dialog>
@@ -707,6 +728,8 @@ dialog p a{color:inherit;font-weight:700}dialog h2+p{margin-top:-4px}dialog h3{f
   <div class="pair"><label>주식 수<input id="tr-q" inputmode="decimal" maxlength="14" autocomplete="off"></label><label><span id="tr-pl"></span><input id="tr-p" inputmode="decimal" maxlength="20" autocomplete="off"></label></div>
   <label>날짜<input id="tr-d" type="date"></label>
   <p id="tr-m" class="num" role="status"></p>
+  <label id="tr-yw" hidden>어느 해 세금인가요<select id="tr-y"></select></label>
+  <p id="tr-x" class="num"></p>
   <label class="cbx" id="tr-cw" hidden><input type="checkbox" id="tr-c"><span id="tr-ct" class="num"></span></label>
   <div class="end"><button type="button" data-x>취소</button><button class="pri">저장</button></div></form></dialog>
 
@@ -721,10 +744,16 @@ dialog p a{color:inherit;font-weight:700}dialog h2+p{margin-top:-4px}dialog h3{f
   <p class="mute" id="cs-e" role="status"></p>
   <div class="end"><button type="button" data-x>취소</button><button class="pri">저장</button></div></form></dialog>
 
+<dialog id="tzd"><form id="tzf"><h2 id="tz-h"></h2><p class="mute">토스증권에서 올해 판매 수익을 원화로 찾아 적어 주세요. 아래 「번 돈 기록」에 이미 있는 건 빼고 적어요. 손해였으면 앞에 -를 붙여요.</p>
+  <label>원화 금액<input id="tz-b" inputmode="text" maxlength="20" autocomplete="off" placeholder="1,200,000"></label><p class="mute" id="tz-e" role="status"></p>
+  <div class="end"><button type="button" data-x>취소</button><button class="pri">저장</button></div></form></dialog>
 <dialog id="gnd"><form id="gnf"><h2 id="gn-h"></h2>
   <div class="pair"><label>종류<select id="gn-k"><option value="sell">팔아서 번 돈</option><option value="div">배당</option></select></label><label>날짜<input id="gn-d" type="date" required></label></div>
   <label>종목 이름<input id="gn-n" maxlength="40" autocomplete="off"></label>
   <div class="pair"><label>금액 (손해면 앞에 -)<input id="gn-a" inputmode="text" maxlength="20" autocomplete="off" placeholder="35.20"></label><label>돈 단위<select id="gn-u"><option value="USD">달러</option><option value="KRW">원</option></select></label></div>
+  <label id="gn-ww">토스에 나온 원화 수익 (알면 적기)<input id="gn-w" inputmode="text" maxlength="20" autocomplete="off" placeholder="350,000"></label>
+  <label id="gn-yw" hidden>어느 해 세금인가요<select id="gn-y"></select></label>
+  <label class="cbx" id="gn-kw" hidden><input type="checkbox" id="gn-kr"><span>한국 주식이에요 (해외주식 세금에서 빼기)</span></label>
   <p class="mute" id="gn-e" role="status"></p>
   <div class="end"><button type="button" class="bare" id="gn-del" style="margin-right:auto">지우기</button><button type="button" data-x>취소</button><button class="pri">저장</button></div></form></dialog>
 
@@ -846,7 +875,7 @@ let DM=null;const doneMap=d=>{if(!DM){DM={};for(const t of all('tasks'))if(t.sta
 /* 창마다 꼭 필요한 기록만 오면 먼저 그린다. 저장은 모든 기록을 확인한 뒤(ready)에만 한다 */
 const seen=new Set(),NEED={today:['tasks','routines','ideas','days','reviews','requests','config','me','mdays','plans','letters'],mind:['config','me','mdays','checks','tasks'],act:['config','me','mdays','tasks','plans','letters','starts','words'],money:['config','me','accts','tx','fixed','stocks','gains'],ideabank:['config','notes','imaps'],papers:['config']};
 const okPage=p=>ready||(NEED[p]||Object.keys(S)).every(c=>seen.has(c));
-function render(){if(!okPage(pageOf(view))){if(db&&seen.size){for(const p of PAGES)if(p.id!=='today')$('v-'+p.id).hidden=true;$('v-today').hidden=$('v-span').hidden=$('daybar').hidden=true}return}
+function render(){bkBar();if(!okPage(pageOf(view))){if(db&&seen.size){for(const p of PAGES)if(p.id!=='today')$('v-'+p.id).hidden=true;$('v-today').hidden=$('v-span').hidden=$('daybar').hidden=true}return}
   DM=null;const pg=pageOf(view),sp=view==='week'||view==='month';
   $('daybar').hidden=pg!=='today';$('nav-day').hidden=sp;$('nav-span').hidden=!sp;$('v-today').hidden=view!=='today';$('v-span').hidden=!sp;
   for(const p of PAGES){if(p.id!=='today')$('v-'+p.id).hidden=p.id!==pg;const a=$('go-'+p.id);if(a)p.id===pg?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
@@ -1117,10 +1146,15 @@ function offHtml(){const h=SELF.cloneNode(true);h.querySelectorAll('script:not([
 async function getOff(){if(!ready)return toast('기록을 확인하는 중이에요. 잠시 뒤 다시 눌러 주세요.');if(!dl)return toast('이 화면에서는 파일을 저장할 수 없어요. 노트북의 클로드에서 열어 주세요.');
   try{await dl.save({filename:'내 컨트롤센터 비상용.html',data:offHtml()});await act(()=>put('me','backup',{...(S.me.backup||{}),file:Date.now()}));toast('비상용 판을 저장했어요. 바탕화면에 두면 찾기 쉬워요.')}catch(e){if(e?.code!=='declined')toast('파일을 저장하지 못했어요. 잠시 뒤 다시 해 주세요.')}}
 async function toDrive(auto){if(!ready||busy.bk||OFF)return;if(!mcp)return auto||toast('이 화면에서는 드라이브에 연결할 수 없어요.');busy.bk=1;if(!auto)toast('드라이브에 백업하는 중이에요…');
-  try{const B=S.me.backup||{},r=await mcp.callTool(GD,'create_file',{title:`현황판 백업 ${stamp()}.json`,textContent:JSON.stringify(snapAll()),contentMimeType:'application/json',disableConversionToGoogleType:true,...(B.folder?{parentId:B.folder}:{})});
-    if(r?.isError||r?.result?.isError)throw{};await put('me','backup',{...(S.me.backup||{}),day:today(),at:Date.now(),on:1,err:null});if(!auto)toast('구글 드라이브에 백업했어요. 이제 판을 여는 날마다 하루 한 번 저절로 해요.')}
+  try{const B=S.me.backup||{},sig=bkSig(),r=await mcp.callTool(GD,'create_file',{title:`현황판 백업 ${stamp()}.json`,textContent:JSON.stringify(snapAll()),contentMimeType:'application/json',disableConversionToGoogleType:true,...(B.folder?{parentId:B.folder}:{})});
+    if(r?.isError||r?.result?.isError)throw{};await put('me','backup',{...(S.me.backup||{}),day:today(),at:Date.now(),on:1,err:null,sig});if(!auto)toast('구글 드라이브에 백업했어요. 이제 판을 쓰는 동안 바뀐 게 있으면 저절로 해요.')}
   catch(e){const c=e?.code,m=['approval_required','consent_required','not_in_manifest','not_granted'].includes(c)?'드라이브에 저장하려면 허용이 필요해요.':['needs_reauth','server_not_connected','selection_required'].includes(c)?'구글 드라이브 연결을 확인해 주세요.':'드라이브에 백업하지 못했어요.';if(auto){if(S.me.backup?.err!==today())try{await put('me','backup',{...S.me.backup,err:today()})}catch(x){}toast(m,[['다시 하기',()=>{hideToast();toDrive()}]])}else toast(m)}finally{busy.bk=0}}
-const autoBk=()=>{const B=S.me.backup;if(ready&&mcp&&!OFF&&B?.on&&B.day!==today()&&B.err!==today())toDrive(true)};
+/* 자동 백업이 꺼져 있거나 사흘 넘게 안 됐으면 맨 위에 단추를 보인다 */
+const bkBar=()=>{const B=S.me.backup||{},old=B.on&&Date.now()-(B.at||0)>3*864e5;$('bkbar').hidden=!(ready&&mcp&&!OFF&&(!B.on||old));$('bkt').textContent=old?`드라이브 백업이 ${when(B.at)}에서 멈춰 있어요.`:'드라이브 자동 백업이 아직 꺼져 있어요. 누르고, 허용을 물으면 허용해 주세요.';$('bkgo').textContent=old?'지금 백업':'자동 백업 켜기'};
+$('bkgo').onclick=async()=>{const b=$('bkgo');b.disabled=true;await toDrive();b.disabled=false;bkBar()};
+const bkSig=()=>{const{docs}=snapAll();delete docs['me/backup'];const t=JSON.stringify(Object.entries(docs).sort((a,b)=>a[0]<b[0]?-1:1));let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h+'-'+t.length};
+const autoBk=()=>{const B=S.me.backup;if(!ready||!mcp||OFF||!B?.on||B.err===today())return;if(B.day!==today()||Date.now()-(B.at||0)>108e5&&B.sig!==bkSig())toDrive(true)};
+setInterval(autoBk,6e5);document.addEventListener('visibilitychange',()=>document.hidden&&autoBk());
 const offMenu=()=>[{n:'최신 백업 넣기',s:'드라이브에서 받은 파일',f:()=>$('bkfile').click()},{n:'이 기기에서 기록 지우기',s:offS.log.length?`아직 안 옮긴 것 ${offS.log.length}개`:'백업 파일은 그대로예요',f:()=>toast(offS.log.length?`여기서 적은 ${offS.log.length}개는 아직 내보내지 않았을 수 있어요. 그래도 지울까요?`:'이 브라우저에 남은 기록을 지울까요?',[['지우기',()=>{try{localStorage.removeItem('board-off')}catch(e){}location.reload()}],['취소',()=>hideToast()]])}];
 const bkMenu=()=>{const B=S.me.backup||{};return[{n:'드라이브에 지금 백업',s:B.at?`마지막 ${when(B.at)}`:'아직 안 함',f:()=>toDrive(),k:'구글 저장 보관'},{n:'비상용 판 받기',s:B.file?`마지막 ${when(B.file)}`:'클로드가 멈췄을 때 여는 파일',f:()=>getOff(),k:'오프라인 백업 파일'},{n:'비상용에서 적은 것 가져오기',f:()=>$('bkfile').click(),k:'오프라인 합치기'},...(B.folder?[{n:'드라이브 백업 폴더 열기',f:()=>window.open('https://drive.google.com/drive/folders/'+encodeURIComponent(B.folder),'_blank','noopener')}]:[])]};
 async function bkRead(file){let j=null;try{j=JSON.parse(await file.text())}catch(e){}
@@ -1140,7 +1174,7 @@ async function boot(){window.__on=1;
   C.use('downloads').then(d=>{dl=d}).catch(()=>{});
   C.use('sample').then(s=>{sample=guard(s);for(const i of ['moreideas','aclaude','mread','exw','mtri','nbgo','ango'])$(i).hidden=!s;if(ready)render()});
   C.use('tts').then(t=>{tts=t;$('atts').hidden=!t;t?.onState(({state})=>{$('atts').textContent=state==='idle'?'소리로 듣기':'그만 듣기'})}).catch(()=>{});
-  C.use('mcp').then(m=>{mcp=m;if(m){watchCal();watchMail();autoBk()}else calNote=mailNote='이 화면에서는 구글에 연결할 수 없어요. 버튼으로 직접 열어 주세요.';drawCal();drawMail()});
+  C.use('mcp').then(m=>{mcp=m;if(m){watchCal();watchMail();autoBk();bkBar()}else calNote=mailNote='이 화면에서는 구글에 연결할 수 없어요. 버튼으로 직접 열어 주세요.';drawCal();drawMail()});
   db=await C.use('db');if(!db){$('state').textContent='저장소에 연결하지 못했어요. claude.ai에 로그인한 상태로 열어 주세요.';return}
   let begun=0,late=0;const got=new Set(),N=Object.keys(S),tm=setTimeout(()=>{late=1;$('state').hidden=false;$('state').textContent='기록에 연결이 늦어지고 있어요. 보이는 내용이 최신이 아닐 수 있어요.'},1e4);
   for(const c of N)(c==='tx'?db.collection(PATH.tx).orderBy('date','desc'):db.collection(PATH[c]||c)).limit(1000).onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();S[c]=o;seen.add(c);if(!s.metadata.fromCache)got.add(c);if(!begun&&seen.has('config')&&okPage('today')){begun=1;roll();if(!location.hash&&VIEWS.includes(cfg().start))view=cfg().start}
@@ -1785,6 +1819,7 @@ function exFacts(){const L=TXS(),o=outlook(L),n=today(),K=all('stocks').map(x=>(
 [투자 종목, 증권 계좌 평가액과 겹치므로 더하지 않는다]\n${K.map(a=>`${a.x.name}${a.x.qty?` ${a.x.qty}주`:''}${a.x.avg?`, 평단가 ${a.x.avg}${sU(a.x)?'달러':'원'}`:''}, 평가 ${a.v.toFixed(2)}${sU(a.x)?'달러':'원'}${a.c?`, 수익률 ${((a.v/a.c-1)*100).toFixed(1)}%`:''}${t&&a.k?`, 비중 ${R(a.k/t*100)}%`:''}`).join('\n')||'없음'}
 [증권 계좌 현금, 증권 계좌 평가액과 겹칠 수 있다]\n${cashTxt()}
 [투자로 번 돈 기록, 가계부의 들어온 돈과는 따로]\n${gainTxt()}
+[해외주식 양도소득세 계산]\n${taxTxt()}
 [최근 석 달]\n${[-2,-1,0].map(i=>sm(pN(o.s,i))).join('\n')}
 [이 판이 먼저 짚은 것]\n${exT.map(x=>x[0]).join('\n')||'없음'}
 [최근 60일 내역]\n${L.filter(x=>gap(x.date,n)<=60).sort((a,b)=>a.date.localeCompare(b.date)).slice(-200).map(x=>`${x.date} ${x.type==='in'?'들어옴':x.type==='move'?'옮김':'씀'} ${x.amt}원 ${x.type==='move'?'':(x.type==='in'?IC:OC)[x.cat]||''} ${x.memo||''}${x.fx?' (고정비)':''}`).join('\n')||'없음'}`}
@@ -1839,9 +1874,34 @@ const gainTxt=()=>gainL().slice(0,40).map(g=>`${g.on} ${g.name} ${g.kind==='div'
 function drawGains(){const l=gainL(),y=today().slice(0,4),F=c=>c==='USD'?usd:won,T=a=>gsum(a).map(([c,n])=>`<span class="${cls(n)}">${plus1(n,F(c))}</span>`).join(', '),th=l.filter(g=>g.on.slice(0,4)===y),one=g=>`<li><button class="tx" data-gne="${E(g.id)}"><b>${E(g.name)}</b><small>${E([md(g.on),g.kind==='div'?'배당':'팔아서 번 돈',g.q?`${g.q}주를 ${F(g.cur)(g.p)}에 팜, 평단가 ${F(g.cur)(g.a)}`:''].filter(Boolean).join(', '))}</small></button><strong class="${cls(g.g)}">${plus1(g.g,F(g.cur))}</strong></li>`;
   setH('gnsum',l.length?`올해 ${th.length?T(th):'아직 없어요'}${l.length>th.length?`, 지금까지 모두 ${T(l)}`:''}`:'');
   setH('gnl',l.slice(0,6).map(one).join('')||'<li class="mute" style="display:block;padding:12px 0">「사고팔기」에서 판 걸 적으면 판 가격에서 평단가를 뺀 금액이 여기에 쌓여요. 배당이나 전에 번 돈은 직접 적어요.</li>');
-  $('gnold').hidden=l.length<=6;$('gnoh').textContent=`지난 기록 ${Math.max(0,l.length-6)}개`;setH('gnol',l.slice(6).map(one).join(''))}
+  drawTax();$('gnold').hidden=l.length<=6;$('gnoh').textContent=`지난 기록 ${Math.max(0,l.length-6)}개`;setH('gnol',l.slice(6).map(one).join(''))}
+/* 해외주식 양도소득세: 한 해 이익과 손해를 원화로 합치고 250만원을 뺀 뒤 22% (소득세 20%, 지방소득세 2%). 해는 결제일로 나눈다 */
+const TXF=25e5,TXR=.22;let txy=null;
+const lateDec=d=>/-12-(29|30|31)$/.test(d||''),defY=d=>+d.slice(0,4)+(/-12-(30|31)$/.test(d)?1:0),tyOf=g=>+g.ty||defY(g.on);
+const abroad=g=>g.kind!=='div'&&!g.kr&&!(g.cur==='KRW'&&g.q);
+/* 한 건의 원화 이익. w는 증권사에 나온 금액, fs와 fb는 팔 때와 살 때 환율. est면 어림한 값 */
+const gwon=g=>{if(g.w!==null&&g.w!==undefined)return{v:+g.w};if(g.cur==='KRW')return{v:+g.g||0};const f=+g.fs||rate();if(!f)return{v:0,no:1};if(g.fb&&g.q&&g.p&&g.a)return{v:g.q*g.p*f-g.q*g.a*g.fb,est:!g.fs};return{v:(+g.g||0)*f,est:1}};
+const taxOn=n=>Math.floor(Math.max(0,n-TXF)*TXR);
+function taxY(y){const L=gainL().filter(g=>abroad(g)&&tyOf(g)===y),b=S.me.tax?.[y]?.before,W=L.map(gwon),sum=Math.round(W.reduce((s,x)=>s+x.v,0)+(+b||0));return{L,b,sum,est:W.some(x=>x.est),no:W.some(x=>x.no),tax:taxOn(sum),left:Math.max(0,TXF-sum)}}
+/* 지금 다 팔면 남는 원화 이익 */
+const openGainK=()=>{let v=0,n=0,est=0;for(const x of all('stocks')){const p=priceOf(x);if(!sU(x)||!x.qty||!x.avg||!p||!rate())continue;n++;v+=x.qty*p*rate()-x.qty*x.avg*(+x.fx||rate());if(!x.fx)est=1}return n?{v:Math.round(v),est}:null};
+async function fsAt(d){const n=rate();if(gap(d,today())<=3||!mcp)return n;try{const l=rowsOf(await mcp.callTool(PM,FXT,{ticker:'KRW=X',period:gap(d,today())<170?'6mo':gap(d,today())<360?'1y':'5y',interval:'1d'})).filter(r=>+r?.Close>500&&+r.Close<5000&&r.Date&&String(r.Date).slice(0,10)<=d).sort((a,b)=>String(a.Date).localeCompare(String(b.Date))).pop();return l?r2(+l.Close):n}catch(e){return n}}
+const yOpt=(d,v)=>{const y=+d.slice(0,4);return `<option value="${y}"${v===y?' selected':''}>${y}년 세금${y===2026&&/-30$/.test(d)?' (30일 아침 9시 50분 전에 팜)':''}</option><option value="${y+1}"${v===y+1?' selected':''}>${y+1}년 세금${y===2026&&/-30$/.test(d)?' (그 뒤에 팜)':''}</option>`};
+function drawTax(){const Y=+today().slice(0,4),has=all('stocks').some(sU)||gainL().some(abroad)||S.me.tax;$('tzbox').hidden=!has;if(!has)return;
+  const Ys=[...new Set([Y,...gainL().filter(abroad).map(tyOf),...Object.keys(S.me.tax||{}).map(Number)])].sort((a,b)=>b-a);if(!Ys.includes(txy))txy=Y;setH('tz-y',Ys.map(y=>`<option value="${y}"${y===txy?' selected':''}>${y}년</option>`).join(''));
+  const t=taxY(txy),ab=t.est?'약 ':'',o=openGainK(),k=S.tasks?.['tax-'+txy];
+  $('tz-say').textContent=t.no?'환율을 가져오면 계산해 드려요':t.tax?`${txy}년 세금은 ${ab}${won(t.tax)}이에요`:`${txy}년에 낼 세금은 아직 없어요`;
+  $('tz-bar').firstElementChild.style.width=mask?'0':`${Math.min(100,Math.max(0,t.sum/TXF*100))}%`;
+  $('tz-left').textContent=t.tax?'세금 없이 벌 수 있는 250만원을 다 썼어요.':`올해 250만원까지는 세금이 없어요. ${ab}${won(t.left)} 남았어요.`.replace('올해',txy===Y?'올해':`${txy}년`);
+  setH('tz-st',[[`${txy}년에 판 주식으로 번 돈`,`${ab}${won(t.sum)}`],...(t.sum>TXF?[['세금 없는 돈 빼기',`-${(TXF).toLocaleString('ko-KR')}원`],['세금을 매기는 돈',`${ab}${won(t.sum-TXF)}`]]:[['세금 없는 돈',`${TXF.toLocaleString('ko-KR')}원까지`]]),[t.sum>TXF?'그 돈의 22%, 낼 세금':'낼 세금',`${t.tax?ab:''}${won(t.tax)}`]].map(([a,b])=>`<li><span>${a}</span><strong>${b}</strong></li>`).join(''));
+  $('tz-n').textContent=t.b===undefined||t.b===null?`이 판에 적힌 기록만 더했어요. ${txy===Y?'올해':`${txy}년에`} 이미 판 주식이 있으면 그 수익을 적어야 맞아요.`:t.b?`판에 적기 전에 번 돈 ${won(t.b)}도 들어 있어요.`:'판에 적기 전에 번 돈은 없다고 적었어요.';
+  $('tz-bb').textContent=t.b===undefined||t.b===null?'판에 적기 전에 번 돈 적기':'적기 전에 번 돈 고치기';$('tz-td').hidden=!t.tax||!!k;$('tz-td').textContent=`${txy+1}년 5월 신고를 할 일로 넣기`;
+  const a=o&&taxY(Y);$('tz-all').textContent=!o||mask?'':o.v>0?`가진 해외주식을 지금 다 팔면 약 ${won(o.v)} 이익이고, 올해 세금은 모두 약 ${won(taxOn(a.sum+o.v))}이 돼요.`:`가진 해외주식을 지금 다 팔면 약 ${won(-o.v)} 손해라서 올해 세금은 ${a.tax?`약 ${won(taxOn(a.sum+o.v))}으로 줄어요`:'없어요'}.`;txIf()}
+function txIf(){const v=$('tz-i').value.trim(),n=v?numIn(v,0):null;$('tz-o').innerHTML=!v?'':!(n>0&&n<1e12)?'금액을 숫자로 적어 주세요. 500만처럼 적어도 돼요.':n<=TXF?`${(n).toLocaleString('ko-KR')}원은 250만원보다 많지 않아서 <b>세금이 없어요.</b>`:`${n.toLocaleString('ko-KR')}원 - 2,500,000원 = ${(n-TXF).toLocaleString('ko-KR')}원<br>${(n-TXF).toLocaleString('ko-KR')}원 × 22% = <b>${taxOn(n).toLocaleString('ko-KR')}원</b><br>세금을 내고 남는 돈은 ${(n-taxOn(n)).toLocaleString('ko-KR')}원이에요.`}
+const taxTxt=()=>{const y=+today().slice(0,4),t=taxY(y),o=openGainK();return t.no?'환율이 없어 계산 못 함':`${y}년 판 해외주식 이익 ${t.sum}원${t.est?' (환율 어림)':''}, 기본공제 250만원, 예상 세금 ${t.tax}원${t.b===undefined||t.b===null?', 판에 적기 전 올해 수익은 모름':''}${o?`, 지금 다 팔 때 이익 약 ${o.v}원`:''}`};
 let gnid=null;const snum=(v,u)=>{const t=String(v).replace(/[$,\s원]|달러|불/g,'');return /^[+-]?\d+(\.\d+)?$/.test(t)?(u?r2(+t):Math.round(+t)):null};
-function openGain(id){gnid=id||null;const g=S.gains[id]||{};$('gn-h').textContent=id?'번 돈 고치기':'번 돈 적기';$('gn-k').value=g.kind||'sell';$('gn-d').value=g.on||today();$('gn-d').max=today();$('gn-n').value=g.name||'';$('gn-a').value=g.g??'';$('gn-u').value=g.cur||'USD';$('gn-e').textContent='';$('gn-del').hidden=!id;$('gnd').showModal()}
+function openGain(id){gnid=id||null;const g=S.gains[id]||{};$('gn-h').textContent=id?'번 돈 고치기':'번 돈 적기';$('gn-k').value=g.kind||'sell';$('gn-d').value=g.on||today();$('gn-d').max=today();$('gn-n').value=g.name||'';$('gn-a').value=g.g??'';$('gn-u').value=g.cur||'USD';$('gn-w').value=g.w??'';$('gn-kr').checked=!!g.kr;$('gn-y')._v=+g.ty||null;$('gn-e').textContent='';$('gn-del').hidden=!id;gnSee();$('gnd').showModal()}
+function gnSee(){const s=$('gn-k').value==='sell',u=$('gn-u').value==='USD',d=$('gn-d').value,L=s&&isD(d)&&lateDec(d);$('gn-ww').hidden=!s||!u;$('gn-kw').hidden=!s||u;$('gn-yw').hidden=!L;if(L){const o=$('gn-y');if(o._d!==d||o._v){o.innerHTML=yOpt(d,o._v||defY(d));o._d=d;o._v=null}}}
 function openCash(){const a=cashOf(1),b=cashOf(0);$('cs-u').value=a===null?'':a;$('cs-k').value=b===null?'':b.toLocaleString('ko-KR');$('cs-e').textContent='';$('csd').showModal()}
 /* 사고판 돈을 증권 현금에도 옮길지. 현금을 적어 둔 돈 단위에서만 묻는다 */
 function trCash(){const x=S.stocks[trid];if(!x)return null;const r=trCalc(),u=sU(x),c=cashOf(u),s=bs()==='sell',a=(numIn($('tr-q').value,0)||0)*(numIn($('tr-p').value,u)||0),on=!!r&&!r.err&&c!==null,ok=s||a<=c+.005,b=$('tr-c'),n=u?'달러 현금':'원화 현금',v=u?r2(c+(s?a:-a)):Math.round(c+(s?a:-a));
@@ -1889,14 +1949,16 @@ ${gainTxt()}`,{cache:false});
   catch(e){toast(serr(e?.code))}finally{busy.an=0;$('anr')._h=null;drawAn()}}
 const numIn=(v,u)=>u?usdOf(v):(()=>{const t=String(v).replace(/[,\s원]/g,'');return t&&/^\d+(\.\d+)?$/.test(t)?+t:amtOf(v)})();
 const KTK={AECOM:'ACM'},tkOf=v=>{const t=String(v).trim().toUpperCase().replace(/\s/g,'');return KTK[t]||(/^\d{6}$/.test(t)?t+'.KS':/^[A-Z0-9.^=-]{1,14}$/.test(t)?t:null)};
-const skU=()=>{const u=$('sk-u').value==='USD'?'달러':'원';$('sk-al').textContent=`평단가, 1주를 평균 얼마에 샀는지 (${u})`;$('sk-vl').textContent=`지금 평가금액 (${u}, 기호가 없을 때만)`;$('sk-a').placeholder=u==='원'?'71,500':'210.50';$('sk-vw').hidden=!!$('sk-t').value.trim()};
-function openStk(id){skid=id||null;const s=S.stocks[id]||{},f=n=>n?(+n).toLocaleString('en-US',{maximumFractionDigits:4}):'';$('sk-h').textContent=id?'종목 고치기':'종목 추가';$('sk-n').value=s.name||'';$('sk-t').value=(s.tk||'').replace(/\.K[SQ]$/,'');$('sk-u').value=id?(sU(s)?'USD':'KRW'):'USD';$('sk-q').value=s.qty?String(s.qty):'';$('sk-a').value=f(s.avg);$('sk-v').value=f(s.val);$('sk-e').textContent='';$('sk-del').hidden=!id;$('sk-ok').disabled=false;skU();$('stkd').showModal()}
+const skU=()=>{const u=$('sk-u').value==='USD'?'달러':'원';$('sk-al').textContent=`평단가, 1주를 평균 얼마에 샀는지 (${u})`;$('sk-vl').textContent=`지금 평가금액 (${u}, 기호가 없을 때만)`;$('sk-a').placeholder=u==='원'?'71,500':'210.50';$('sk-vw').hidden=!!$('sk-t').value.trim();$('sk-fw').hidden=u==='원'};
+function openStk(id){skid=id||null;const s=S.stocks[id]||{},f=n=>n?(+n).toLocaleString('en-US',{maximumFractionDigits:4}):'';$('sk-h').textContent=id?'종목 고치기':'종목 추가';$('sk-n').value=s.name||'';$('sk-t').value=(s.tk||'').replace(/\.K[SQ]$/,'');$('sk-u').value=id?(sU(s)?'USD':'KRW'):'USD';$('sk-q').value=s.qty?String(s.qty):'';$('sk-a').value=f(s.avg);$('sk-v').value=f(s.val);$('sk-f').value=f(s.fx);$('sk-e').textContent='';$('sk-del').hidden=!id;$('sk-ok').disabled=false;skU();$('stkd').showModal()}
 /* 기호로 시세를 한 번 불러 맞는 종목인지 본다. 한국 숫자 기호는 코스피에 없으면 코스닥에서 찾는다 */
 async function checkTk(t){if(!mcp)return{t,un:1};try{if(gotPx(t,await mcp.callTool(PM,FXT,pxIn(t))))return{t};if(/\.KS$/.test(t)){const k=t.replace('.KS','.KQ');if(gotPx(k,await mcp.callTool(PM,FXT,pxIn(k))))return{t:k}}return{no:1}}catch(e){pxErr(e);return{t,un:1}}}
 let trid=null;const bs=()=>document.querySelector('[name=bs]:checked').value;
 function trCalc(){const x=S.stocks[trid];if(!x)return null;const u=sU(x),q=numIn($('tr-q').value,0),p=numIn($('tr-p').value,u);if(!(q>0)||!(p>0))return null;const Q=+x.qty,A=+x.avg;if(bs()==='sell')return q>Q+1e-9?{err:`가진 건 ${Q}주예요.`}:{q:Math.round((Q-q)*1e6)/1e6,a:A,g:(p-A)*q};const n=Math.round((Q+q)*1e6)/1e6;return{q:n,a:(Q*A+q*p)/n,Q,A,p,b:q}}
-function trShow(){const x=S.stocks[trid],r=trCalc(),f=n=>mon2(x,n);$('tr-pl').textContent=`1주 가격 (${sU(x)?'달러':'원'})`;$('tr-m').innerHTML=!r?'':r.err?E(r.err):bs()==='sell'?`${plus1(r.g,f)} ${r.g<0?'손해예요':'이익이에요'}. 수수료와 세금은 빼지 않았어요. ${r.q?`남는 건 ${r.q}주, 평단가는 ${f(r.a)} 그대로예요.`:'모두 팔아서 목록에서 빠져요.'}`:`(${r.Q}주 × ${f(r.A)} + ${r.b}주 × ${f(r.p)}) ÷ ${r.q}주<br>새 평단가 <b>${f(r.a)}</b>`;trCash()}
-function openTr(id){trid=id;const x=S.stocks[id];if(!x)return;$('tr-h').textContent=x.name;document.querySelector('[name=bs][value=buy]').checked=true;$('tr-q').value='';const p=priceOf(x);$('tr-p').value=p?(sU(x)?p.toFixed(2):Math.round(p)):'';$('tr-d').value=today();$('tr-d').max=today();$('tr-c')._off=0;trShow();$('trd').showModal()}
+function trShow(){const x=S.stocks[trid],r=trCalc(),f=n=>mon2(x,n);$('tr-pl').textContent=`1주 가격 (${sU(x)?'달러':'원'})`;$('tr-m').innerHTML=!r?'':r.err?E(r.err):bs()==='sell'?`${plus1(r.g,f)} ${r.g<0?'손해예요':'이익이에요'}. 수수료와 세금은 빼지 않았어요. ${r.q?`남는 건 ${r.q}주, 평단가는 ${f(r.a)} 그대로예요.`:'모두 팔아서 목록에서 빠져요.'}`:`(${r.Q}주 × ${f(r.A)} + ${r.b}주 × ${f(r.p)}) ÷ ${r.q}주<br>새 평단가 <b>${f(r.a)}</b>`;trCash();trTax(r)}
+function trTax(r){const x=S.stocks[trid],d=$('tr-d').value,sell=bs()==='sell',u=sU(x),L=sell&&u&&isD(d)&&lateDec(d),o=$('tr-y'),el=$('tr-x');$('tr-yw').hidden=!L;if(L&&o._d!==d){o.innerHTML=yOpt(d,defY(d));o._d=d}
+  if(!sell||!u||!r||r.err||!rate()||!isD(d)||mask)return void(el.textContent='');const y=L?+o.value:defY(d),q=numIn($('tr-q').value,0),p=numIn($('tr-p').value,1),g=q*p*rate()-q*x.avg*(+x.fx||rate()),t=taxY(y),n=taxOn(Math.round(t.sum+g)),c=n-t.tax;el.textContent=c>0?`원화로는 약 ${won(g)} 이익이라, ${y}년 세금이 약 ${won(c)} 늘어요.`:c<0?`원화로는 약 ${won(-g)} 손해라, ${y}년 세금이 약 ${won(-c)} 줄어요.`:`이걸 팔아도 ${y}년 세금은 ${n?'그대로예요':'없어요'}. 250만원까지 약 ${won(Math.max(0,TXF-t.sum-g))} 남아요.`}
+function openTr(id){trid=id;const x=S.stocks[id];if(!x)return;$('tr-h').textContent=x.name;document.querySelector('[name=bs][value=buy]').checked=true;$('tr-q').value='';const p=priceOf(x);$('tr-p').value=p?(sU(x)?p.toFixed(2):Math.round(p)):'';$('tr-d').value=today();$('tr-d').max=today();$('tr-c')._off=0;$('tr-y')._d='';trShow();$('trd').showModal()}
 function drawBook(P){const l=P.l.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||b.made||0)-(a.ts||a.made||0));$('bkn').textContent=l.length?`${l.length}건`:'';$('bkmore').hidden=l.length<=bkmax;let d='',h='';
   for(const t of l.slice(0,bkmax)){if(t.date!==d){if(d)h+='</ul>';d=t.date;const x=l.filter(v=>v.date===d&&v.type==='out').reduce((a,v)=>a+v.amt,0);h+=`<h3><span>${mdw(d)}</span><span>${x?won(x)+' 씀':''}</span></h3><ul>`}
     const c=t.type==='move'?'옮긴 돈':(t.type==='in'?IC:OC)[t.cat]||'기타',ac=t.type==='move'?[accName(t.acc),accName(t.to)].filter(Boolean).join('에서 ')+(t.to&&S.accts[t.to]?'으로':''):accName(t.acc);
@@ -1943,17 +2005,20 @@ function initMoney(){
   document.addEventListener('click',e=>{const b=e.target.closest('[data-skv],[data-trd],[data-gne],[data-skp],[data-brf]'),x=b?.dataset;if(!x)return;if(x.skv)openSkv(x.skv);else if(x.trd)openTr(x.trd);else if(x.gne)openGain(x.gne);else if(x.skp){skp=x.skp;loadHist()}else if(x.brf)askBrief()});
   $('skv-e').onclick=()=>{$('skvd').close();openStk(skv)};$('skv-go').onclick=()=>{$('skvd').close();openTr(skv)};$('ango').onclick=askAn;$('tr-c').onchange=()=>{$('tr-c')._off=!$('tr-c').checked};
   $('csf').onsubmit=e=>{e.preventDefault();const a=$('cs-u').value.trim(),b=$('cs-k').value.trim(),u=a?snum(a,1):null,k=b?snum(b,0):null;if(a&&!(u>=0&&u<1e9)||b&&!(k>=0&&k<1e12)){$('cs-e').textContent='금액을 숫자로 적어 주세요.';return}$('csd').close();act(async()=>{await put('me','icash',{usd:u,krw:k,on:today()});toast('증권 현금을 저장했어요.',[['되돌리기',back]])})};
-  $('gnf').onsubmit=e=>{e.preventDefault();const u=$('gn-u').value==='USD',v=snum($('gn-a').value,u),n=$('gn-n').value.trim(),d=$('gn-d').value,old=S.gains[gnid];if(!n||!v||Math.abs(v)>=1e12||!isD(d)||d>today()){$('gn-e').textContent=!n?'종목 이름을 적어 주세요.':!v||Math.abs(v)>=1e12?'금액을 숫자로 적어 주세요.':'날짜를 오늘까지로 골라 주세요.';return}const i=gnid||nid(),kd=$('gn-k').value,cur=u?'USD':'KRW',keep=old&&old.kind===kd&&old.cur===cur&&old.g===v;$('gnd').close();act(async()=>{await put('gains',i,{...(old||{made:Date.now()}),kind:kd,name:n,g:v,cur,on:d,...(old&&!keep?{q:null,p:null,a:null}:{})});toast('번 돈을 기록했어요.',[['되돌리기',back]])})};
+  $('gnf').onsubmit=e=>{e.preventDefault();const u=$('gn-u').value==='USD',v=snum($('gn-a').value,u),n=$('gn-n').value.trim(),d=$('gn-d').value,old=S.gains[gnid];if(!n||!v||Math.abs(v)>=1e12||!isD(d)||d>today()){$('gn-e').textContent=!n?'종목 이름을 적어 주세요.':!v||Math.abs(v)>=1e12?'금액을 숫자로 적어 주세요.':'날짜를 오늘까지로 골라 주세요.';return}const i=gnid||nid(),kd=$('gn-k').value,cur=u?'USD':'KRW',keep=old&&old.kind===kd&&old.cur===cur&&old.g===v,sl=kd==='sell',ws=sl&&u?$('gn-w').value.trim():'',w=ws?snum(ws,0):null;if(ws&&(w===null||Math.abs(w)>=1e12)){$('gn-e').textContent='원화 수익을 숫자로 적어 주세요.';return}const ty=sl&&lateDec(d)?+$('gn-y').value||null:null,kr=sl&&!u&&$('gn-kr').checked?1:null;$('gnd').close();act(async()=>{const fs=sl&&u?(old?.fs&&old.on===d?old.fs:await fsAt(d)):null;await put('gains',i,{...(old||{made:Date.now()}),kind:kd,name:n,g:v,cur,on:d,w,ty,kr,fs:fs||null,...(old&&!keep?{q:null,p:null,a:null,fb:null}:{})});toast('번 돈을 기록했어요.',[['되돌리기',back]])})};
   $('gn-del').onclick=()=>{const i=gnid;$('gnd').close();act(async()=>{await put('gains',i,null);toast('기록을 지웠어요.',[['되돌리기',back]])})};
   $('sk-u').onchange=skU;$('sk-t').oninput=()=>{if(/^\s*\d{6}/.test($('sk-t').value))$('sk-u').value='KRW';skU()};
-  $('stkf').onsubmit=async e=>{e.preventDefault();if($('sk-ok').disabled)return;const M=t=>{$('sk-e').textContent=t},id=skid,nm=$('sk-n').value.trim(),raw=$('sk-t').value.trim(),u=$('sk-u').value==='USD',qs=$('sk-q').value.replace(/[,\s주]/g,''),qty=qs?+qs:null,as=$('sk-a').value.trim(),avg=as?numIn(as,u):null,vs=raw?'':$('sk-v').value.trim(),val=vs?numIn(vs,u):null;
+  $('stkf').onsubmit=async e=>{e.preventDefault();if($('sk-ok').disabled)return;const M=t=>{$('sk-e').textContent=t},id=skid,nm=$('sk-n').value.trim(),raw=$('sk-t').value.trim(),u=$('sk-u').value==='USD',qs=$('sk-q').value.replace(/[,\s주]/g,''),qty=qs?+qs:null,as=$('sk-a').value.trim(),avg=as?numIn(as,u):null,vs=raw?'':$('sk-v').value.trim(),val=vs?numIn(vs,u):null,xs=u?$('sk-f').value.trim():'',fx=xs?numIn(xs,0):null;
     if(!nm&&!raw)return M('종목 이름이나 기호를 적어 주세요.');if(qs&&!(qty>0&&qty<1e9))return M('주식 수를 숫자로 적어 주세요.');if(as&&!(avg>0&&avg<1e9))return M('평단가를 숫자로 적어 주세요.');if(vs&&!(val>0&&val<1e12))return M('평가금액을 숫자로 적어 주세요.');
-    if(raw&&!qty)return M('주식 수를 적어 주세요.');if(!raw&&!val)return M('기호가 없으면 지금 평가금액을 적어 주세요.');
+    if(xs&&!(fx>500&&fx<5000))return M('환율은 1,390처럼 적어 주세요.');if(raw&&!qty)return M('주식 수를 적어 주세요.');if(!raw&&!val)return M('기호가 없으면 지금 평가금액을 적어 주세요.');
     let tk=raw?tkOf(raw):null,un=0;if(raw&&!tk)return M('기호는 AAPL처럼 영문이나 숫자로 적어 주세요.');
     if(tk){M('시세를 확인하는 중이에요…');$('sk-ok').disabled=true;const c=await checkTk(S.stocks[id]?.tk?.split('.')[0]===tk.split('.')[0]?S.stocks[id].tk:tk);$('sk-ok').disabled=false;if(!$('stkd').open||skid!==id)return;if(c.no)return M('그 기호로는 시세를 못 찾았어요. 토스 앱의 종목 화면에 있는 영문 기호를 확인해 주세요.');tk=c.t;un=c.un;if(/\.K[SQ]$/.test(tk)&&u)return M('한국 주식이라 돈 단위를 원으로 바꿔 주세요.')}
-    const i=id||nid(),n=nm||raw.toUpperCase();$('stkd').close();act(async()=>{await put('stocks',i,{...(S.stocks[i]||{made:Date.now()}),name:n,tk,cur:u?'USD':'KRW',qty,avg,val:tk?null:val,on:today()});if(tk)delete pxno[tk];toast(un?`${n} 저장했어요. 시세는 아직 못 가져왔어요.`:`${n} 저장했어요.`,[['되돌리기',back],...(id?[]:[['하나 더 추가',()=>{hideToast();openStk()}]])])})};
-  for(const r of document.querySelectorAll('[name=bs]'))r.onchange=trShow;$('tr-q').oninput=trShow;$('tr-p').oninput=trShow;
-  $('trf').onsubmit=e=>{e.preventDefault();const r=trCalc(),i=trid,x=S.stocks[i];if(!r||r.err){$('tr-m').textContent=r?.err||'주식 수와 1주 가격을 숫자로 적어 주세요.';return}const sell=bs()==='sell',d=$('tr-d').value,cs=trCash(),u=sU(x),sq=numIn($('tr-q').value,0),sp=numIn($('tr-p').value,u);if(!isD(d)||d>today()){$('tr-m').textContent='날짜를 오늘까지로 골라 주세요.';return}$('trd').close();act(async()=>{await put('stocks',i,r.q?{...x,qty:r.q,avg:r.a,on:today()}:null);if(sell)await put('gains',nid(),{kind:'sell',name:x.name,cur:u?'USD':'KRW',q:sq,p:sp,a:+x.avg,g:u?r2(r.g):Math.round(r.g),on:d,made:Date.now()});if(cs)await put('me','icash',{...(S.me.icash||{}),...cs,on:today()});toast(sell?`${x.name} ${plus1(r.g,n=>mon2(x,n))}, 번 돈에 기록했어요. ${r.q?`${r.q}주 남았어요.`:'모두 팔았어요.'}`:`${x.name} 새 평단가는 ${mon2(x,r.a)}예요.`,[['되돌리기',back]])})};
+    const i=id||nid(),n=nm||raw.toUpperCase();$('stkd').close();act(async()=>{await put('stocks',i,{...(S.stocks[i]||{made:Date.now()}),name:n,tk,cur:u?'USD':'KRW',qty,avg,fx,val:tk?null:val,on:today()});if(tk)delete pxno[tk];toast(un?`${n} 저장했어요. 시세는 아직 못 가져왔어요.`:`${n} 저장했어요.`,[['되돌리기',back],...(id?[]:[['하나 더 추가',()=>{hideToast();openStk()}]])])})};
+  for(const r of document.querySelectorAll('[name=bs]'))r.onchange=trShow;$('tr-q').oninput=trShow;$('tr-p').oninput=trShow;$('tr-d').onchange=trShow;$('tr-y').onchange=trShow;for(const i of['gn-k','gn-u','gn-d'])$(i).addEventListener('change',gnSee);
+  $('tz-y').onchange=()=>{txy=+$('tz-y').value;drawTax()};$('tz-i').oninput=txIf;$('tz-if').onsubmit=e=>{e.preventDefault();txIf()};
+  $('tzbox').onclick=e=>{const k=e.target.closest('[data-txo]')?.dataset.txo;if(k==='before'){const b=S.me.tax?.[txy]?.before;$('tz-h').textContent=`${txy}년, 판에 적기 전에 번 돈`;$('tz-b').value=b??'';$('tz-e').textContent='';$('tzd').showModal()}else if(k==='todo')act(async()=>{await put('tasks','tax-'+txy,newTask({title:`${txy}년 해외주식 세금 신고하고 내기`,area:'body',date:`${txy+1}-05-01`,due:`${txy+1}-05-31`}));toast(`${txy+1}년 5월 할 일로 넣었어요.`,[['되돌리기',back]]);drawTax()})};
+  $('tzf').onsubmit=e=>{e.preventDefault();const v=snum($('tz-b').value,0);if(v===null||Math.abs(v)>=1e12){$('tz-e').textContent='금액을 숫자로 적어 주세요. 없으면 0을 적어요.';return}$('tzd').close();act(async()=>{await put('me','tax',{...(S.me.tax||{}),[txy]:{before:v}});toast('세금 계산에 넣었어요.',[['되돌리기',back]])})};
+  $('trf').onsubmit=e=>{e.preventDefault();const r=trCalc(),i=trid,x=S.stocks[i];if(!r||r.err){$('tr-m').textContent=r?.err||'주식 수와 1주 가격을 숫자로 적어 주세요.';return}const sell=bs()==='sell',d=$('tr-d').value,tyv=sell&&lateDec(d)?+$('tr-y').value||null:null,cs=trCash(),u=sU(x),sq=numIn($('tr-q').value,0),sp=numIn($('tr-p').value,u);if(!isD(d)||d>today()){$('tr-m').textContent='날짜를 오늘까지로 골라 주세요.';return}$('trd').close();act(async()=>{const f=u&&(sell||x.fx)?await fsAt(d):null,nf=!sell&&u&&x.fx&&f?{fx:r2((r.Q*r.A*x.fx+r.b*r.p*f)/(r.Q*r.A+r.b*r.p))}:{};await put('stocks',i,r.q?{...x,...nf,qty:r.q,avg:r.a,on:today()}:null);if(sell)await put('gains',nid(),{kind:'sell',name:x.name,cur:u?'USD':'KRW',q:sq,p:sp,a:+x.avg,g:u?r2(r.g):Math.round(r.g),on:d,fs:f||null,fb:u?+x.fx||null:null,kr:u?null:1,ty:u?tyv:null,made:Date.now()});if(cs)await put('me','icash',{...(S.me.icash||{}),...cs,on:today()});toast(sell?`${x.name} ${plus1(r.g,n=>mon2(x,n))}, 번 돈에 기록했어요. ${r.q?`${r.q}주 남았어요.`:'모두 팔았어요.'}`:`${x.name} 새 평단가는 ${mon2(x,r.a)}예요.`,[['되돌리기',back]])})};
   $('sk-del').onclick=()=>{const i=skid;$('stkd').close();act(async()=>{await put('stocks',i,null);toast('종목을 지웠어요.',[['되돌리기',back]])})};
   const mv=n=>{mp=pN(mp,n);bkmax=40;render()};$('mnprev').onclick=()=>mv(-1);$('mnnext').onclick=()=>mv(1);$('mnnow').onclick=()=>{mp=null;render()};
   $('mnhide').onclick=()=>{mask=!mask;ls('board-mask',mask?'1':'0');render()};$('bkmore').onclick=()=>{bkmax+=60;render()};
