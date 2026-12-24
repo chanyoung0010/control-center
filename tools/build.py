@@ -2,7 +2,7 @@
 import re,sys,json
 s=open(sys.argv[1],encoding='utf-8').read()
 s=re.sub(r'<script(?! data-own)[^>]*>.*?</script>','',s,flags=re.S)
-s=s.replace('간호학과 학생','대학생').replace('2시에 장학재단','2시에 서류 내기')
+s=s.replace('간호학과 학생','대학생').replace('2시에 장학재단 서류','2시에 서류')
 d={'kind':'cc-backup','v':1,'made':0,'docs':{}}
 s=re.sub(r'<title>.*?</title>','<title>내 컨트롤센터 (비상용)</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">',s,count=1,flags=re.S)
 i=s.index('</head>')
