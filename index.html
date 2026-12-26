@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>내 컨트롤센터 (비상용)</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta name="claude:search" content="할 일, 마음, 행동, 돈, 공부, 건강, 진로, 아이디어, 일기와 책을 한곳에서 돌보는 개인 컨트롤센터. 「할 일」 대기 리스트와 D-day, 하루·주·달·1년 기록, 폰 알림. 「마음」 기분과 지킬 것. 「행동」 5분 타이머. 「돈」 계좌, 가계부, 고정비, 투자. 「공부」 과목별 수업 정리, 모르는 개념 복습, 문제 풀기, 자료 링크, 간호사 국가시험 분야별 점검. 「건강」 체중, 식사, 잠, 근무표에 맞춘 집·헬스장 운동과 코치. 「진로」 병원 지원 일정, 자소서 문항, 경험 정리, 모의면접과 약한 질문. 「아이디어」 메모, 고른 메모로 그리는 지도, 지난 생각. 「일기장」 글과 사진, 독서 기록. 캘린더, 지메일, 드라이브 백업, 비상용 판. 플래너, 스터디, 운동 루틴, 취업 준비, 면접 연습, 가계부.">
+<title>컨트롤타워 (비상용)</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="claude:search" content="할 일, 마음, 행동, 돈, 공부, 건강, 진로, 아이디어, 일기와 책을 한곳에서 기록하고 지켜보는 개인 컨트롤타워. 「할 일」 대기 리스트와 D-day, 하루·주·달·1년 기록, 폰 알림. 「마음」 기분과 지킬 것. 「행동」 5분 타이머. 「돈」 계좌, 가계부, 고정비, 투자. 「공부」 과목별 수업 정리, 모르는 개념 복습, 문제 풀기, 자료 링크, 간호사 국가시험 분야별 점검. 「건강」 체중, 식사, 잠, 근무표에 맞춘 집·헬스장 운동과 코치. 「진로」 병원 지원 일정, 자소서 문항, 경험 정리, 모의면접과 약한 질문. 「아이디어」 메모, 고른 메모로 그리는 지도, 지난 생각. 「일기장」 글과 사진, 독서 기록. 캘린더, 지메일, 드라이브 백업, 비상용 판. 플래너, 스터디, 운동 루틴, 취업 준비, 면접 연습, 가계부.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script data-own>try{const m=localStorage.getItem('board-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <script data-own>/* 글꼴은 화면을 먼저 띄운 뒤에 받는다. 코드가 깨져서 못 열리면 불러오는 중으로 두지 않고 알린다 */
@@ -69,7 +69,7 @@ main{padding:28px max(16px,2.5vw) 220px}
 .lk{border:0;background:none;padding:7px 0;margin:-7px 0;min-height:0;color:inherit;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 </style>
 <header class="top">
-  <div class="brand"><h1 id="bname">내 컨트롤센터</h1><p class="clk num" title="서울 시간"><span id="ckd"></span><b id="ckt"></b></p></div>
+  <div class="brand"><h1 id="bname">컨트롤타워</h1><p class="clk num" title="서울 시간"><span id="ckd"></span><b id="ckt"></b></p></div>
   <nav class="pages" id="pages" aria-label="창 이동"></nav>
   <button id="run" hidden><b class="num" id="runc"></b><span id="runt"></span></button>
   <div class="tools">
@@ -1382,7 +1382,7 @@ function render(){bkBar();if(!okPage(pageOf(view))){if(db&&seen.size){for(const 
   $('daybar').hidden=pg!=='today';$('nav-day').hidden=sp;$('nav-span').hidden=!sp;$('v-today').hidden=view!=='today';$('v-span').hidden=!sp;
   for(const p of PAGES){if(p.id!=='today')$('v-'+p.id).hidden=p.id!==pg;const a=$('go-'+p.id);if(a)p.id===pg?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===view);
-  const nm=(cfg().name&&cfg().name!=='방학 현황판'?cfg().name:'')||'내 컨트롤센터';if($('bname').textContent!==nm)$('bname').textContent=nm;document.title=nm;
+  const nm=(cfg().name&&!['방학 현황판','내 컨트롤센터'].includes(cfg().name)?cfg().name:'')||'컨트롤타워';if($('bname').textContent!==nm)$('bname').textContent=nm;document.title=nm;
   PAGES.find(p=>p.id===pg).draw();if(navP!==pg){navP=pg;navTo()}drawX();drawReqs();drawCal();drawMail();drawRun();
 }
 function drawDay(){
@@ -2857,7 +2857,7 @@ function alForm(){const t=ed,due=$('e-due').value,d=due||$('e-date').value||'',s
 const alPut=async(id,a)=>{let ok=0;const u=undo;await act(async()=>{const t=S.tasks[id];if(!t)throw 0;const{alarm,...r}=t;await put('tasks',id,a?{...r,alarm:a}:r);ok=1});undo=u;if(ok&&ed?.id===id){const{alarm,...r}=ed;ed=a?{...r,alarm:a}:r}return ok};
 async function alGo(){const t=ed,at=alAt(),n=nowAt(),lead=LEAD.map(x=>x[0]).filter(m=>alL.has(m)&&at&&aTs(at,m)>n);if(!t||busy.al||!lead.length)return;if(!mcp)return alMsg('이 화면에서는 구글 캘린더에 연결할 수 없어요. claude.ai에서 열어 주세요.');if(!ready||!S.tasks[t.id])return alMsg('이 일을 먼저 저장한 다음 등록해 주세요.');
   const sum=($('e-title').value.trim()||t.title)+(at.slice(0,10)===$('e-due').value&&!/마감/.test($('e-title').value)?' 마감':'');busy.al=1;alMsg('캘린더에 넣는 중이에요…');alDraw();let e=null,msg='';
-  try{const r=await mcp.callTool(SV,'create_event',{summary:sum,startTime:at+':00',endTime:aTs(at,-30)+':00',description:'내 컨트롤센터에서 등록한 알림이에요.',availability:'AVAILABILITY_FREE',overrideReminders:lead.map(m=>({method:'popup',minutes:m}))});e=evOf(r);if(!e)try{e=await alSeek(at,sum)}catch(x){}e||={ev:null,link:null}}
+  try{const r=await mcp.callTool(SV,'create_event',{summary:sum,startTime:at+':00',endTime:aTs(at,-30)+':00',description:'컨트롤타워에서 등록한 알림이에요.',availability:'AVAILABILITY_FREE',overrideReminders:lead.map(m=>({method:'popup',minutes:m}))});e=evOf(r);if(!e)try{e=await alSeek(at,sum)}catch(x){}e||={ev:null,link:null}}
   catch(x){const c=x?.code;msg=alErr(c);if(!msg)try{e=await alSeek(at,sum);if(!e)msg='등록하지 못했어요. 다시 눌러 주세요.'}catch(y){msg='등록됐는지 확인하지 못했어요. 구글 캘린더를 먼저 열어 보고, 없으면 다시 눌러 주세요.'}}
   let ok=0;if(e){ok=await alPut(t.id,{at,lead,ev:e.ev,link:e.link,sum});calRe();msg=ok?'':'캘린더에는 들어갔는데 판에 표시하지 못했어요. 다시 누르면 두 번 들어가니 캘린더에서 확인해 주세요.'}
   busy.al=0;if(ed?.id===t.id){alMsg(msg);alDraw();if(ok)$('al-on').scrollIntoView({block:'nearest'})}else if(msg)toast(msg);if(ok)toast(`${alW(at)} 알림을 등록했어요.`)}

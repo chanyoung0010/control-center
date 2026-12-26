@@ -8,7 +8,7 @@ for a,b in [('간호학과 4학년','간호학과 학생'),('책을 거의 안 �
     assert a in s,a
     s=s.replace(a,b)
 d={'kind':'cc-backup','v':1,'made':0,'docs':{}}
-s=re.sub(r'<title>.*?</title>','<title>내 컨트롤센터 (비상용)</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">',s,count=1,flags=re.S)
+s=re.sub(r'<title>.*?</title>','<title>컨트롤타워 (비상용)</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">',s,count=1,flags=re.S)
 i=s.index('</head>')
 s=s[:i]+'<script type="application/json" id="offdata" data-own="">'+json.dumps(d,ensure_ascii=False)+'</script>\n'+s[i:]
 open(sys.argv[2],'w',encoding='utf-8').write(s);print('만듦',len(s))
