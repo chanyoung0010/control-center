@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>내 컨트롤센터 (비상용)</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta name="claude:search" content="할 일, 마음, 행동, 돈, 공부, 건강, 진로, 아이디어, 일기와 책을 한곳에서 돌보는 개인 컨트롤센터. 「할 일」 대기 리스트와 D-day, 하루·주·달·1년 기록, 폰 알림. 「마음」 기분과 지킬 것. 「행동」 5분 타이머. 「돈」 계좌, 가계부, 고정비, 투자. 「공부」 과목별 수업 정리, 모르는 개념 복습, 문제 풀기, 자료 링크, 간호사 국가시험 분야별 점검. 「건강」 체중, 식사, 잠, 근무표에 맞춘 집·헬스장 운동과 코치. 「진로」 병원 지원 일정, 자소서 문항, 경험 정리, 모의면접과 약한 질문. 「아이디어」 메모와 지도. 「일기장」 글과 사진, 독서 기록. 캘린더, 지메일, 드라이브 백업, 비상용 판. 플래너, 스터디, 운동 루틴, 취업 준비, 면접 연습, 가계부.">
+<meta name="claude:search" content="할 일, 마음, 행동, 돈, 공부, 건강, 진로, 아이디어, 일기와 책을 한곳에서 돌보는 개인 컨트롤센터. 「할 일」 대기 리스트와 D-day, 하루·주·달·1년 기록, 폰 알림. 「마음」 기분과 지킬 것. 「행동」 5분 타이머. 「돈」 계좌, 가계부, 고정비, 투자. 「공부」 과목별 수업 정리, 모르는 개념 복습, 문제 풀기, 자료 링크, 간호사 국가시험 분야별 점검. 「건강」 체중, 식사, 잠, 근무표에 맞춘 집·헬스장 운동과 코치. 「진로」 병원 지원 일정, 자소서 문항, 경험 정리, 모의면접과 약한 질문. 「아이디어」 메모, 고른 메모로 그리는 지도, 지난 생각. 「일기장」 글과 사진, 독서 기록. 캘린더, 지메일, 드라이브 백업, 비상용 판. 플래너, 스터디, 운동 루틴, 취업 준비, 면접 연습, 가계부.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script data-own>try{const m=localStorage.getItem('board-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <script data-own>/* 글꼴은 화면을 먼저 띄운 뒤에 받는다. 코드가 깨져서 못 열리면 불러오는 중으로 두지 않고 알린다 */
@@ -586,19 +586,27 @@ dialog label>span[id]{font-size:14px;color:var(--mute)}dialog .cbx>span[id]{font
 </div>
 <style>
 .nbadd{display:grid;gap:8px;margin-top:22px}.nbadd textarea{min-height:96px;resize:vertical;line-height:1.5}.nbadd .b{display:flex;gap:8px;flex-wrap:wrap}
-#nbpick{width:auto;max-width:60%;margin-left:auto}
-.nbgen{display:flex;gap:8px;flex-wrap:wrap}.nbgen input{flex:1 1 240px;width:auto}.nbgen button{flex:none}
-.nbmap{margin-top:14px}.nbmap>.empty{border-top:1px solid var(--line)}
-.nbc{background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 20px;display:grid;gap:4px}.nbc span{font-size:14px;opacity:.75}.nbc h3{font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em}.nbc p{max-width:60ch}
-.nbbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:10px}
-.nbbr>li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}.nbbr>li>b{display:flex;gap:9px;align-items:center;font-size:17px;line-height:1.35}
-.nbbr ul{display:grid;gap:4px;margin-top:6px}.nbbr ul li{position:relative;padding-left:21px;font-size:15px;line-height:1.45}.nbbr ul li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:3px;background:var(--c)}
+#nbpick,#nbyear{width:auto;max-width:60%;margin-left:auto}
+.nbgen{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;margin-top:12px}.nbgen .bad{color:light-dark(#a32d2d,#ff9d92)}
+.nbmap{container-type:inline-size}.nbmap>.empty{border-top:1px solid var(--line)}
+.nbone+.nbone{margin-top:34px}
+.nbmm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px) minmax(0,1fr);column-gap:clamp(40px,7cqw,84px);align-items:center;margin-top:14px;max-width:1040px}
+.nbmm>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.nbhub{grid-column:2;grid-row:1;background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 14px;text-align:center;font-size:18px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+.nbsd{display:grid;gap:14px;grid-row:1;grid-column:3}.nbsd.l{grid-column:1}
+.nbbr{position:relative;border:2px solid var(--c);border-radius:14px;padding:12px 16px;background:var(--bg)}.nbbr>b{display:block;font-size:17px;line-height:1.35}.nbbr li,.nbbr p{font-size:15px;line-height:1.5;color:var(--mute)}
+@container (max-width:640px){.nbmm{display:block}.nbmm>svg{display:none}.nbsd{gap:0;margin-left:20px}.nbbr{margin-top:12px}
+.nbbr::before{content:"";position:absolute;left:-16px;top:-14px;width:14px;height:38px;border:solid var(--edge);border-width:0 0 2px 2px}.nbbr:not(.z)::after{content:"";position:absolute;left:-16px;top:20px;bottom:-4px;border-left:2px solid var(--edge)}}
 .nbh{font-size:16px;margin:22px 0 4px}
 .nbx li{border-top:1px solid var(--line);padding:9px 0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;font-size:15px;line-height:1.45}.nbx b{font-weight:600}.nbx .nbn span{flex:1 1 220px}.nbx .bare{font-size:14px}
 #nbdelmap{margin-top:10px;font-size:14px;margin-left:-10px}
-.nbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
-.nbl li{background:var(--soft);border-radius:14px;padding:14px 16px 6px;display:flex;flex-direction:column;gap:6px}.nbl p{white-space:pre-wrap;line-height:1.5}.nbl .b{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:6px}.nbl .b .bare{font-size:14px;padding:0 8px}
-.nbl .empty{background:none;border-radius:0;grid-column:1/-1;padding:16px 0}
+.nbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.nbl>li{background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:6px}.nbl>li.on{border-color:var(--ink)}.nbl p{white-space:pre-wrap;line-height:1.5}
+.nbl label{display:flex;gap:9px;align-items:center;min-height:32px;cursor:pointer}.nbl [type=checkbox]{width:19px;height:19px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--ink);cursor:pointer}
+.nbl .b{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:4px}.nbl .b select{width:auto;margin-right:auto;font-size:15px;font-weight:600}.nbl .b .bare{font-size:14px;padding:0 8px}
+.nbl form{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.nbl form label{min-height:0;cursor:default}.nbl form div{display:flex;gap:4px;flex-wrap:wrap}
+.nbl>.empty{background:none;border:0;border-radius:0;grid-column:1/-1;padding:16px 0}
+.nbp li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.nbp li>div{flex:1 1 220px;min-width:0}.nbp p{white-space:pre-wrap;line-height:1.5}.nbp summary{cursor:pointer;line-height:1.5}.nbp em{font-style:normal;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:7px;padding:2px 8px;color:var(--mute)}.nbp .bare{font-size:14px}
 </style>
 <div id="v-ideabank" hidden>
   <p class="say">아이디어 뱅크</p>
@@ -608,15 +616,19 @@ dialog label>span[id]{font-size:14px;color:var(--mute)}dialog .cbx>span[id]{font
     <div class="b"><button class="pri" id="nbsave">메모하기</button><button type="button" class="bare" id="nbcancel" hidden>취소</button></div>
   </form>
   <section class="blk">
+    <div class="hd"><h2>메모</h2></div>
+    <ul class="nbl" id="nblist"></ul>
+    <div class="nbgen"><button class="pri" id="nbgo" aria-describedby="nbnote" hidden>지도 그리기</button><p class="mute" id="nbnote" aria-live="polite"></p></div>
+  </section>
+  <section class="blk">
     <div class="hd"><h2>아이디어 지도</h2><select id="nbpick" aria-label="지난 지도 고르기" hidden></select></div>
-    <div class="nbgen"><input id="nbtopic" maxlength="120" autocomplete="off" placeholder="지금 기획 중인 것 (비우면 메모 전체)" aria-label="기획 중인 것"><button class="pri" id="nbgo" hidden>지도 그리기</button></div>
-    <p class="mute" id="nbnote"></p>
     <div class="nbmap" id="nbmap"></div>
     <button class="bare" id="nbdelmap" hidden>이 지도 지우기</button>
   </section>
   <section class="blk">
-    <div class="hd"><h2>메모</h2><span class="mute num" id="nbn"></span></div>
-    <ul class="nbl" id="nblist"></ul>
+    <div class="hd"><h2>지난 생각</h2><select id="nbyear" aria-label="연도 고르기" hidden></select></div>
+    <p class="mute num" id="nbpn"></p>
+    <ul class="nbp" id="nbpast" style="margin-top:6px"></ul>
   </section>
 </div>
 
@@ -1586,44 +1598,69 @@ $('review').onclick=async()=>{const k=rkey(),yr=view==='year',Y=span.slice(0,4),
   catch(e){toast(serr(e?.code))}finally{busy.rev=false;b.disabled=false;render()}};
 
 /* 시작 */
-/* 아이디어 창: 메모를 모으고, 클로드가 형식을 골라 지도로 정리한다 */
-let nbEdit=null,nbSel=null;
-const NBC=['toeic','job','video','make','body','rest'];
+/* 아이디어 창: 메모를 모으고, 고른 메모만 클로드가 지도로 그린다. 끝난 메모는 지우지 않고 「지난 생각」에 남긴다
+   메모 {text,day,made, st:'think'|'go'|'done'|'drop'(없으면 think), was:옮기기 전 상태, end:옮긴 날, res:어떻게 됐는지}
+   지도 {maps:[...],notes:[메모 id],day,made}. 2026-12-26 전에 그린 것은 {map,topic} 한 장 */
+let nbEdit=null,nbSel=null,nbYr=null,nbEnd=null,nbSay='',nbBad=false;const nbPk=new Set();
+const NBC=['toeic','job','video','make','body','rest'],NBS={think:'생각 중',go:'실행 중',done:'완료',drop:'접음'};
+const nbSt=x=>Object.hasOwn(NBS,x?.st)?x.st:'think',nbOff=x=>nbSt(x)==='done'||nbSt(x)==='drop',nbLive=()=>all('notes').filter(x=>!nbOff(x)).sort((a,b)=>(b.made||0)-(a.made||0));
 const nbcl=(s,n)=>String(s??'').slice(0,n).trim(),nbarr=(a,n)=>Array.isArray(a)?a.slice(0,n):[];
-const nbTidy=r=>({title:nbcl(r.title,80),shape:nbcl(r.shape,30),summary:nbcl(r.summary,300),branches:nbarr(r.branches,10).map(b=>({name:nbcl(b?.name,60),note:nbcl(b?.note,160),items:nbarr(b?.items,10).map(t=>nbcl(t&&typeof t==='object'?t.text:t,160)).filter(Boolean)})).filter(b=>b.name),links:nbarr(r.links,8).map(k=>({a:nbcl(k?.a,60),b:nbcl(k?.b,60),why:nbcl(k?.why,160)})).filter(k=>k.a&&k.b),questions:nbarr(r.questions,8).map(q=>nbcl(q,200)).filter(Boolean),next:nbarr(r.next,6).map(q=>nbcl(q,120)).filter(Boolean)});
-const nbMapH=(m,d)=>`<div class="nbc"><span>${E(m.shape||'지도')}${d.topic?` · ${E(d.topic)}`:''} · ${md(d.day||today())}</span><h3>${E(m.title||'아이디어 지도')}</h3>${m.summary?`<p>${E(m.summary)}</p>`:''}</div>`
- +`<ul class="nbbr">${(m.branches||[]).map((b,i)=>`<li style="--c:var(--${NBC[i%6]})"><b><span class="dot"></span>${E(b.name)}</b>${b.note?`<p class="mute">${E(b.note)}</p>`:''}<ul>${(b.items||[]).map(t=>`<li>${E(t)}</li>`).join('')}</ul></li>`).join('')}</ul>`
+const nbTidy=r=>({title:nbcl(r?.title,60),branches:nbarr(r?.branches,8).map(b=>({name:nbcl(b?.name,60),items:nbarr(b?.items,8).map(t=>nbcl(t&&typeof t==='object'?t.text:t,160)).filter(Boolean)})).filter(b=>b.name),links:nbarr(r?.links,8).map(k=>({a:nbcl(k?.a,60),b:nbcl(k?.b,60),why:nbcl(k?.why,160)})).filter(k=>k.a&&k.b),questions:nbarr(r?.questions,8).map(q=>nbcl(q,200)).filter(Boolean),next:nbarr(r?.next,6).map(q=>nbcl(q,120)).filter(Boolean)});
+const nbMaps=d=>Array.isArray(d?.maps)?d.maps:d?.map?[d.map]:[];
+const nbMapH=(m,j)=>{const B=m.branches||[],h=Math.floor(B.length/2),br=(b,i)=>`<div class="nbbr${i===B.length-1?' z':''}" style="--c:var(--${NBC[i%6]})"><b>${E(b.name)}</b>${b.note?`<p>${E(b.note)}</p>`:''}${b.items?.length?`<ul>${b.items.map(t=>`<li>${E(t)}</li>`).join('')}</ul>`:''}</div>`;
+ return `<div class="nbone"><div class="nbmm"><svg aria-hidden="true"></svg><h3 class="nbhub">${E(m.title||'아이디어 지도')}</h3>${h?`<div class="nbsd l">${B.slice(0,h).map(br).join('')}</div>`:''}<div class="nbsd">${B.slice(h).map((b,i)=>br(b,i+h)).join('')}</div></div>`
  +(m.links?.length?`<h3 class="nbh">이어지는 생각</h3><ul class="nbx">${m.links.map(k=>`<li><b>${E(k.a)} ↔ ${E(k.b)}</b><span class="mute">${E(k.why)}</span></li>`).join('')}</ul>`:'')
  +(m.questions?.length?`<h3 class="nbh">아직 비어 있는 질문</h3><ul class="nbx">${m.questions.map(q=>`<li><span>${E(q)}</span></li>`).join('')}</ul>`:'')
- +(m.next?.length?`<h3 class="nbh">다음에 할 것</h3><ul class="nbx">${m.next.map((q,i)=>`<li class="nbn"><span>${E(q)}</span><button class="bare" data-nbt="${i}">할 일로</button></li>`).join('')}</ul>`:'');
+ +(m.next?.length?`<h3 class="nbh">다음에 할 것</h3><ul class="nbx">${m.next.map((q,i)=>`<li class="nbn"><span>${E(q)}</span><button class="bare" data-nbt="${j}:${i}">할 일로</button></li>`).join('')}</ul>`:'')+'</div>'};
+/* 가운데 주제에서 가지로 가는 선. 자리가 바뀔 때마다 다시 긋는다. 폰에서는 CSS가 나무 모양으로 그린다 */
+const nbLines=()=>{for(const m of $('nbmap').querySelectorAll('.nbmm')){const s=m.querySelector('svg'),b=m.getBoundingClientRect();if(!b.width||getComputedStyle(s).display==='none')continue;const h=m.querySelector('.nbhub').getBoundingClientRect(),y0=(h.top+h.height/2-b.top).toFixed(1);
+  s.innerHTML=[...m.querySelectorAll('.nbbr')].map(e=>{const r=e.getBoundingClientRect(),l=r.left<h.left,x1=(l?h.left:h.right)-b.left,x2=(l?r.right:r.left)-b.left,y=(r.top+r.height/2-b.top).toFixed(1),c=((x1+x2)/2).toFixed(1);return `<path d="M${x1.toFixed(1)} ${y0}C${c} ${y0} ${c} ${y} ${x2.toFixed(1)} ${y}" fill="none" stroke-width="2.5" style="stroke:${e.style.getPropertyValue('--c')}"/>`}).join('')}};
+new ResizeObserver(nbLines).observe($('nbmap'));
+const nbCard=x=>{const e=nbEnd?.id===x.id?nbEnd:null,d=`<span class="mute num">${sample?'지도에 넣기 · ':''}${md(x.day||today())}</span>`,i=E(x.id),v=e?e.to:nbSt(x);
+ return `<li${nbPk.has(x.id)?' class="on"':''}>${sample?`<label><input type="checkbox" tabindex="0" data-nbpk="${i}"${nbPk.has(x.id)?' checked':''}>${d}</label>`:d}<p>${E(x.text)}</p><div class="b"><select data-nbst="${i}" aria-label="이 메모의 상태">${Object.entries(NBS).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('')}</select><button class="bare" data-nbed="${i}">고치기</button><button class="bare" data-nbdel="${i}">지우기</button></div>${e?`<form data-nbf="${i}"><label class="mute" for="nbres">어떻게 됐어요? 안 적어도 돼요.</label><input id="nbres" maxlength="200" autocomplete="off" value="${E(e.txt)}"><div><button>지난 생각으로 옮기기</button><button type="button" class="bare" data-nbno="1">취소</button></div></form>`:''}</li>`};
+const nbOld=x=>{const t=String(x.text||''),l=t.split('\n')[0],s=l.length>70?l.slice(0,70)+'…':l;return `<li><div>${s===t?`<p>${E(t)}</p>`:`<details><summary>${E(s)}</summary><p>${E(t)}</p></details>`}${x.res?`<p class="mute">${E(x.res)}</p>`:''}</div><em>${NBS[nbSt(x)]}</em><span class="mute num">${md(x.day||today())}</span><button class="bare" data-nbback="${E(x.id)}">다시 꺼내기</button></li>`};
+const nbBar=()=>{const n=nbPk.size;if(!busy.nb)$('nbgo').textContent=n?`고른 메모 ${n}개로 지도 그리기`:'지도 그리기';$('nbnote').textContent=sample?nbSay:'지도 그리기는 claude.ai에서 열었을 때 쓸 수 있어요.';$('nbnote').classList.toggle('bad',!!sample&&nbBad)};
 function drawBank(){
-  const l=all('notes').sort((a,b)=>(b.made||0)-(a.made||0)),M=all('imaps').sort((a,b)=>(b.made||0)-(a.made||0));
-  $('nbsub').textContent=l.length?`메모 ${l.length}개${M.length?` · 지도 ${M.length}장`:''}`:'떠오른 걸 아무렇게나 적어 두면, 클로드가 어울리는 형식을 골라 지도로 정리해 줘요.';
-  $('nbn').textContent=l.length?`${l.length}개`:'';
-  setH('nblist',l.map(x=>`<li><p>${E(x.text)}</p><div class="b"><span class="mute num">${md(x.day||today())}</span><span><button class="bare" data-nbed="${E(x.id)}">고치기</button><button class="bare" data-nbdel="${E(x.id)}">지우기</button></span></div></li>`).join('')||'<li class="empty">아직 메모가 없어요.</li>');
+  const l=nbLive(),P=all('notes').filter(nbOff).sort((a,b)=>(b.day||'').localeCompare(a.day||'')||(b.made||0)-(a.made||0)),M=all('imaps').sort((a,b)=>(b.made||0)-(a.made||0));
+  for(const i of [...nbPk])if(!S.notes[i]||nbOff(S.notes[i]))nbPk.delete(i);if(nbEnd&&(!S.notes[nbEnd.id]||nbOff(S.notes[nbEnd.id])))nbEnd=null;
+  $('nbsub').textContent=l.length||P.length?`지금 메모 ${l.length}개 · 지난 생각 ${P.length}개`:'떠오른 걸 아무렇게나 적어 두고, 고른 메모로 지도를 그려 봐요.';
+  setH('nblist',l.map(nbCard).join('')||`<li class="empty">${P.length?'지금 붙들고 있는 메모가 없어요.':'아직 메모가 없어요.'}</li>`);nbBar();
   if(!S.imaps[nbSel])nbSel=M[0]?.id||null;
-  $('nbpick').hidden=M.length<2;setH('nbpick',M.map(m=>`<option value="${E(m.id)}">${E((m.map?.title||'지도')+' · '+md(m.day||today()))}</option>`).join(''));if(document.activeElement!==$('nbpick'))$('nbpick').value=nbSel||'';
-  $('nbgo').disabled=!l.length||!!busy.nb;$('nbnote').textContent=sample?'':'지도 그리기는 claude.ai에서 열었을 때 쓸 수 있어요.';
-  if(busy.nb)return;const d=S.imaps[nbSel];
-  setH('nbmap',d?.map?nbMapH(d.map,d):`<p class="empty">${l.length?'메모가 모이면 지도 그리기를 눌러요.':'메모를 몇 개 적은 다음 지도를 그려 봐요.'}</p>`);
+  $('nbpick').hidden=M.length<2;setH('nbpick',M.map(m=>{const a=nbMaps(m);return `<option value="${E(m.id)}">${E(`${a[0]?.title||'지도'}${a.length>1?` 외 ${a.length-1}장`:''} · ${md(m.day||today())}`)}</option>`}).join(''));if(document.activeElement!==$('nbpick'))$('nbpick').value=nbSel||'';
+  const Y=[...new Set(P.map(x=>(x.day||today()).slice(0,4)))].sort().reverse();if(!Y.includes(nbYr))nbYr=Y[0]||null;const p=P.filter(x=>(x.day||today()).slice(0,4)===nbYr),c=k=>p.filter(x=>nbSt(x)===k).length;
+  $('nbyear').hidden=Y.length<2;setH('nbyear',Y.map(y=>`<option value="${y}">${y}년</option>`).join(''));if(document.activeElement!==$('nbyear'))$('nbyear').value=nbYr||'';
+  $('nbpn').textContent=P.length?`${nbYr}년에 적은 것 · 완료 ${c('done')}개, 접음 ${c('drop')}개`:'완료나 접음으로 바꾼 메모가 여기 모여요.';setH('nbpast',p.map(nbOld).join(''));
+  if(busy.nb)return;const d=S.imaps[nbSel],a=nbMaps(d);
+  setH('nbmap',a.length?(a.length>1?'<p class="mute">서로 다른 주제라 따로 그렸어요.</p>':'')+a.map(nbMapH).join(''):`<p class="empty">${sample?'메모를 고르고 지도 그리기를 눌러요.':'아직 그린 지도가 없어요.'}</p>`);nbLines();
   $('nbdelmap').hidden=!d;
 }
 const nbCancel=()=>{nbEdit=null;$('nbsave').textContent='메모하기';$('nbcancel').hidden=true};
 $('nbform').onsubmit=e=>{e.preventDefault();const t=$('nbtext').value.trim().slice(0,2000);if(!t){$('nbtext').focus();return}const id=nbEdit&&S.notes[nbEdit]?nbEdit:null;act(async()=>{await put('notes',id||nid(),id?{...S.notes[id],text:t,edited:Date.now()}:{text:t,day:today(),made:Date.now()});$('nbtext').value='';nbCancel()})};
 $('nbcancel').onclick=()=>{$('nbtext').value='';nbCancel()};
 $('nbtext').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('nbform').requestSubmit()}};
-$('nbpick').onchange=e=>{nbSel=e.target.value;render()};
+$('nbpick').onchange=e=>{nbSel=e.target.value;nbSay='';nbBad=false;render()};$('nbyear').onchange=e=>{nbYr=e.target.value;e.target.blur();render()};
 $('nbdelmap').onclick=()=>{const id=nbSel;if(id&&S.imaps[id])act(async()=>{await put('imaps',id,null);toast('지도를 지웠어요.',[['되돌리기',back]])})};
+$('nblist').addEventListener('change',e=>{const t=e.target,x=t.dataset;
+  if(x.nbpk){t.checked?nbPk.add(x.nbpk):nbPk.delete(x.nbpk);nbSay='';nbBad=false;render()}
+  else if(x.nbst){const id=x.nbst,n=S.notes[id],to=t.value;if(!n)return;t.blur();
+    if(to==='done'||to==='drop'){nbEnd={id,to,txt:nbEnd?.id===id?nbEnd.txt:''};render();$('nbres')?.focus()}
+    else{if(nbEnd?.id===id)nbEnd=null;if(to===nbSt(n))return render();act(async()=>{try{await put('notes',id,{...n,st:to});toast(`「${NBS[to]}」으로 바꿨어요.`,[['되돌리기',back]])}finally{$('nblist')._h=null;render()}})}}});
+$('nblist').addEventListener('input',e=>{if(e.target.id==='nbres'&&nbEnd)nbEnd.txt=e.target.value});
+$('nblist').addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.nbf,n=S.notes[id],k=nbEnd;if(!n||k?.id!==id)return;const r=k.txt.trim().slice(0,200);document.activeElement?.blur?.();
+  act(async()=>{await put('notes',id,{...n,st:k.to,was:nbSt(n),end:today(),res:r||null});if(nbEdit===id){$('nbtext').value='';nbCancel()}toast('지난 생각으로 옮겼어요.',[['되돌리기',back]])})});
 $('v-ideabank').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
   if(x.nbed){const n=S.notes[x.nbed];if(!n)return;nbEdit=x.nbed;$('nbtext').value=n.text;$('nbsave').textContent='고친 걸 저장';$('nbcancel').hidden=false;$('nbtext').focus()}
   else if(x.nbdel){if(S.notes[x.nbdel])act(async()=>{await put('notes',x.nbdel,null);toast('메모를 지웠어요.',[['되돌리기',back]])})}
-  else if(x.nbt){const t=S.imaps[nbSel]?.map?.next?.[+x.nbt];if(t)act(async()=>{await put('tasks',nid(),newTask({title:t,area:guess(t)}));toast('언젠가 할 일에 넣었어요.',[['되돌리기',back]])})}
+  else if(x.nbno){nbEnd=null;render()}
+  else if(x.nbback){const n=S.notes[x.nbback];if(n)act(async()=>{const{was,end,res,...o}=n;await put('notes',x.nbback,{...o,st:was==='go'?'go':'think'});toast('메모로 다시 꺼냈어요.',[['되돌리기',back]])})}
+  else if(x.nbt){const[j,i]=x.nbt.split(':'),t=nbMaps(S.imaps[nbSel])[+j]?.next?.[+i];if(t)act(async()=>{await put('tasks',nid(),newTask({title:t,area:guess(t)}));toast('언젠가 할 일에 넣었어요.',[['되돌리기',back]])})}
 });
-$('nbgo').onclick=async()=>{const l=all('notes').sort((a,b)=>(a.made||0)-(b.made||0)).slice(-120);if(!l.length||!sample||busy.nb)return;const tp=$('nbtopic').value.trim().slice(0,120),b=$('nbgo');busy.nb=true;b.disabled=true;b.textContent='그리는 중…';setH('nbmap','<p class="empty">메모를 읽고 구조를 잡고 있어요…</p>');
-  try{const r=await sample.json(`너는 한 대학생의 아이디어 뱅크를 정리하는 클로드다. 아래 메모를 읽고 생각이 가장 잘 보이는 구조를 자유롭게 고른다. 마인드맵, 흐름, 비교, 질문 나무, 타임라인 무엇이든 되고, 메모에 맞으면 새 형식을 만들어도 된다. ${tp?`지금 기획 중인 것은 「${tp}」이다. 이와 관련된 메모를 중심으로 하고 관계없는 메모는 뺀다.`:'메모 전체를 본다.'} 비슷한 메모는 한 가지로 묶고, 서로 이어지는 생각은 links로 잇는다. 메모에 없는 사실을 지어내지 않고, 비어 있는 부분은 questions에 질문으로 적는다. next에는 기획을 앞으로 밀 구체적인 다음 행동을 적는다. 한국어 해요체, 짧은 구로 쓴다. 가지는 3~8개. JSON 객체 하나만 답한다: {"title":"","shape":"고른 형식 이름, 두세 단어","summary":"1~2문장","branches":[{"name":"","note":"가지 설명 한 줄 또는 빈 문자열","items":[""]}],"links":[{"a":"가지 이름","b":"가지 이름","why":""}],"questions":[""],"next":[""]}\n\n[메모]\n${l.map((n,i)=>`${i+1}. (${n.day||''}) ${n.text}`).join('\n')}`,{cache:false});
-    const map=nbTidy(r||{});if(!map.branches.length)throw 0;const id=nid();await act(()=>put('imaps',id,{map,topic:tp||null,day:today(),made:Date.now()}));nbSel=id}
+$('nbgo').onclick=async()=>{if(!sample||busy.nb)return;const l=nbLive().filter(x=>nbPk.has(x.id)).reverse().slice(-60),b=$('nbgo');if(!l.length){nbSay='지도에 넣을 메모를 먼저 골라 주세요.';nbBad=true;return nbBar()}
+  busy.nb=true;nbSay='';nbBad=false;nbBar();b.disabled=true;b.textContent='그리는 중…';setH('nbmap','<p class="empty">메모를 읽고 구조를 잡고 있어요…</p>');$('nbdelmap').hidden=true;
+  try{const r=await sample.json(`너는 한 대학생의 아이디어 뱅크를 정리하는 클로드다. 아래는 사용자가 지도로 그리려고 고른 메모다. 가운데 주제 하나에서 가지가 뻗는 마인드맵으로 정리한다. 정말 관련 있는 메모끼리만 한 장에 묶고, 주제가 다른 메모는 장을 나눠 따로 그린다. 관련 없는 메모를 억지로 묶거나 잇지 않는다. "둘 다 근거를 모은다"처럼 아무 데나 맞는 말은 관련이 아니다. 메모가 하나면 그 메모만으로 한 장을 그린다. title은 가운데에 들어갈 주제로 16자 안쪽. 가지는 한 장에 2~8개, 가지 이름과 항목은 짧은 구로 쓴다. links는 같은 장 안의 가지가 정말 이어질 때만 넣고, 없으면 빈 배열로 둔다. 메모에 없는 사실을 지어내지 않고, 비어 있는 부분은 questions에 질문으로 적는다. next에는 앞으로 나아갈 구체적인 다음 행동을 적는다. 한국어 해요체로 쓴다. JSON 객체 하나만 답한다: {"maps":[{"title":"","branches":[{"name":"","items":[""]}],"links":[{"a":"가지 이름","b":"가지 이름","why":""}],"questions":[""],"next":[""]}]}\n\n[메모]\n${l.map((n,i)=>`${i+1}. (${n.day||''}) ${n.text}`).join('\n')}`,{cache:false});
+    const maps=nbarr(Array.isArray(r?.maps)?r.maps:Array.isArray(r)?r:[r],6).map(nbTidy).filter(m=>m.branches.length);if(!maps.length)throw 0;const id=nid();let ok=false;await act(async()=>{await put('imaps',id,{maps,notes:l.map(n=>n.id),day:today(),made:Date.now()});ok=true});if(ok){nbSel=id;nbSay=maps.length>1?`지도 ${maps.length}장을 따로 그렸어요.`:'지도를 그렸어요.'}}
   catch(e){toast(e?.code?serr(e.code):'지도를 그리지 못했어요. 다시 해 주세요.')}
-  finally{busy.nb=false;b.textContent='지도 그리기';render()}};
+  finally{busy.nb=false;b.disabled=false;render()}};
 
 let paint;const later=()=>{cancelAnimationFrame(paint);paint=requestAnimationFrame(render)};
 const roll=()=>{const n=today();if(n===lastToday)return false;if(day===lastToday)day=n;if(span===lastToday)span=n;if(mday===lastToday)mday=n;lastToday=n;return true};
